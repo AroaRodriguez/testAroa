@@ -38,7 +38,7 @@ Crear con plan hdi-shared
 
 Añadir el json vacío y crear la instancia.&#x20;
 
-7.  Abrir Launchpad para hacer conexión dentro del Launchpad AI.&#x20;
+7.  Abrir Launchpad AI para hacer conexión dentro del Launchpad AI con SAP AI CORE.&#x20;
 
     1. Añadir las conexiones.&#x20;
 
