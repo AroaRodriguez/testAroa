@@ -1,6 +1,7 @@
 # Table of contents
 
-* [Documentación Conectar VSC con BAS + Chat GPT](README.md)
+* [Proyecto PoC AI RAG](README.md)
+* [Documentación Conectar VSC con BAS + Chat GPT](<README (2).md>)
 * [Crear instancia](<README (1).md>)
 * [Crear Destino](crear-destino.md)
 * [Carpetas Proyecto SAPUI5 y Formación](carpetas-proyecto-sapui5-y-formacion/README.md)
