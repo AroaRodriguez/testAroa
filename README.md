@@ -46,3 +46,11 @@ Añadir el json vacío y crear la instancia.&#x20;
 
 <figure><img src=".gitbook/assets/image (28).png" alt=""><figcaption></figcaption></figure>
 
+8. Añadir modelos LLMs y orquestración:&#x20;
+   1. Modelo CHAT:&#x20;
+   2. Modelo Embeddings:
+9.  Compartir SharePoint:&#x20;
+
+    1. Microsoft ENTER ID.
+
+    <figure><img src=".gitbook/assets/image (29).png" alt=""><figcaption></figcaption></figure>
