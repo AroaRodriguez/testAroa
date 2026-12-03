@@ -4,15 +4,12 @@ icon: user-robot
 
 # Fase RAG AI 1 y 2
 
-1. Crear subcuenta (prod).
-2. Añadir suscripciones: (Booster)
-   1. SAP AI CORE --> Añadir suscripción extended para lo que debemos implementar en el proyecto.
-   2. SAP AI LAUNCHPAD
-3. Verificar entitlements: cuenta global --> service assignments.&#x20;
-4. SAP HANA CLOUD --> subcuenta --> entitlements + edit + Add service plans
-5. Añadir el plan:&#x20;
-   1. SAP HANA CLOUD&#x20;
-   2. SAP SCHEMA Y HDI
+### Fase 1 · Preparar SAP BTP y SAP HANA Cloud
+
+1. **Crear la subcuenta del proyecto.** Desde la cuenta global acordada, crear la subcuenta y habilitar Cloud Foundry. Identificar la organización y el _space_ donde se aprovisionarán los servicios.
+2. **Asignar los planes de servicio.** En la cuenta global, revisar **Entitlements → Service Assignments**. En la subcuenta, asignar los planes de **SAP AI Core Extended**, **SAP AI Launchpad Standard**, **SAP HANA Cloud** y **SAP HANA Schemas & HDI Containers (`hdi-shared`)**. Si se utiliza un _Booster_, comprobar qué planes ha asignado a la subcuenta. [SAP Help Portal](https://help.sap.com/docs/btp/sap-business-technology-platform/c8248745dde24afb91479361de336111.html?utm_source=chatgpt.com)
+3. **Crear la instancia de SAP HANA Cloud.** Desde **SAP HANA Cloud Central**, crear la base de datos con la configuración aprobada para la PoC. Si se parte de un JSON, utilizar la plantilla del proyecto. Configurar la asociación de la base de datos con el _space_ de Cloud Foundry y verificar que la instancia está disponible. [SAP Help Portal](https://help.sap.com/docs/HANA_CLOUD/sap-hana-cloud-administration-guide/create-sap-hana-database-instance-using-sap-hana-cloud-central?locale=en-US\&utm_source=chatgpt.com)
+4. **Crear el contenedor HDI.** En el _space_ del proyecto, crear una instancia de **SAP HANA Schemas & HDI Containers** con el plan **`hdi-shared`**. Utilizar `{}` si la configuración no requiere parámetros adicionales. Si hay varias bases HANA asociadas al mismo _space_, indicar la base de destino mediante `database_id`. Ante un error de acceso, comprobar la pertenencia a la organización y el rol del usuario en el _space_.
 
 <figure><img src="../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
 
@@ -20,37 +17,15 @@ icon: user-robot
 
 <figure><img src="../.gitbook/assets/image (26).png" alt=""><figcaption></figcaption></figure>
 
-6.  Dentro de la subcuenta:&#x20;
+### Fase 2 · Configurar el entorno de IA
 
-    1. SAP HANA CLOUD&#x20;
+1. **Aprovisionar SAP AI Core y SAP AI Launchpad.** Crear la instancia de **SAP AI Core** con el plan **Extended** y activar la suscripción de **SAP AI Launchpad** con el plan **Standard**. Si se utiliza un _Booster_, verificar en **Instances and Subscriptions** que ambos recursos están disponibles. [help.sap.com](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/c7244c6a7e3b4ffc928a2564c216e7c7.html?utm_source=chatgpt.com)
+2. **Conectar SAP AI Launchpad con SAP AI Core.** En **AI Launchpad → Workspaces → Add**, añadir la conexión mediante la _service key_ de AI Core. Seleccionar el _resource group_ del proyecto y comprobar que la conexión da acceso al entorno esperado. [SAP Help Portal](https://help.sap.com/docs/AI_LAUNCHPAD/cdafa069e3834fd398b1507245be0844/71dfe2cab0e94cf5bec9d707140ea0d1.html?utm_source=chatgpt.com)
+3. **Documentar y validar los modelos.** Registrar el nombre y la versión del **modelo de chat** y del **modelo de embeddings**, junto con el _resource group_ y la configuración de orquestación utilizada. Ejecutar una consulta breve con el modelo de chat y generar un embedding de prueba. Guardar la evidencia de ambas comprobaciones.
 
-    Crear instancia SAP HANA CLOUD
 
-    Pass: uDefine1234
 
-Poner JSON y CREAR incluyendo CloudFoundry creado anteriomente. Si sale error del cloudFoundry puede ser que al configurar a través del booster no se ha añadido bien los roles y también revisar que la persona sea miembro del cloudFoundry.&#x20;
-
-CloudFoundry tiene miembros y todas las personas que trabajan en el ecosistema cloudFoundry deben ser miembros.&#x20;
-
-b. SAP HANA SCHEMA Y HDI CONTAINERS&#x20;
-
-Crear con plan hdi-shared
-
-Añadir el json vacío y crear la instancia.&#x20;
-
-7.  Abrir Launchpad AI para hacer conexión dentro del Launchpad AI con SAP AI CORE.&#x20;
-
-    1. Añadir las conexiones.&#x20;
-
-    <figure><img src="../.gitbook/assets/image (27).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (27).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/image (28).png" alt=""><figcaption></figcaption></figure>
 
-8. Añadir modelos LLMs y orquestración:&#x20;
-   1. Modelo CHAT:&#x20;
-   2. Modelo Embeddings:
-9.  Compartir SharePoint:&#x20;
-
-    1. Microsoft ENTER ID.
-
-    <figure><img src="../.gitbook/assets/image (29).png" alt=""><figcaption></figcaption></figure>

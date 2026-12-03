@@ -33,6 +33,8 @@ La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que 
 
 **Cierre:** Generic Secret disponible en el _resource group_ del piloto, o Destination validada con una llamada a Graph si el consumidor será una aplicación propia.
 
+<figure><img src="../.gitbook/assets/image (29).png" alt=""><figcaption></figcaption></figure>
+
 ### 3.3 · Crear el pipeline mediante la API de AI Core — uDefine
 
 Para la vía nativa, utilizad la **URL de la API de AI Core** y un **token de AI Core** obtenido con las credenciales de su _service key_. Enviad `Authorization: Bearer <TOKEN_AI_CORE>`, `AI-Resource-Group: <RESOURCE_GROUP>` y `Content-Type: application/json`. En el ejemplo, la carpeta `RAG-Piloto` está dentro de la biblioteca predeterminada. [SAP Developer Center](https://developers.sap.com/tutorials/ai-core-orchestration-grounding-v2/?utm_source=chatgpt.com)
