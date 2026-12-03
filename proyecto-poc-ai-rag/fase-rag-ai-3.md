@@ -6,22 +6,112 @@ icon: user-robot
 
 La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que conviene resolver ya con HFL: **¿el RAG puede usar el repositorio gestionado por SAP AI Core o los vectores deben quedar en la instancia de HANA Cloud que habéis aprovisionado?** El pipeline nativo genera embeddings y los almacena en el **HANA Vector Store de Document Grounding**. La API documentada para SharePoint no ofrece un parámetro para seleccionar vuestra instancia de HANA Cloud como destino. Esa decisión cambia cómo ejecutáis las tarjetas **3.2 a 3.5**. [GitHub](https://github.com/SAP-docs/sap-artificial-intelligence/blob/main/docs/sap-ai-core/generativeAI/data-management-apis-ba55285.md?utm_source=chatgpt.com)
 
-#### 3.1 · Preparar SharePoint y registrar la aplicación — IT de uDefine y HFL IT
+3.1 · Preparar el origen documental y registrar la aplicación
 
-**Primera prueba en uDefine**
+uDefine y HFL IT
 
-1. **Crear el sitio piloto.** En Microsoft 365, abrir **SharePoint → Crear sitio → Sitio de equipo**. Usar el nombre `PoC RAG uDefine` y seleccionar **Privado**. Si la opción **Crear sitio** no está disponible, pedir a IT de uDefine que cree el sitio. [Microsoft Support](https://support.microsoft.com/en-gb/sharepoint/sites-in-sharepoint/create-a-team-site-in-sharepoint)
-2. **Crear la carpeta y subir los documentos.** En la biblioteca predeterminada **Documentos**, crear la carpeta `RAG-Piloto` y subir los tres TXT de **VS Code, Git y GitHub** del archivo `Piloto_RAG_uDefine.zip`. Guardar la guía de evaluación aparte para comprobar después las respuestas del modelo. El pipeline de SAP se puede limitar a esa carpeta. [SAP Help](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-pipeline-with-microsoft-sharepoint-4b8d58ce4f6a40f0a1cafe9b63ddd38b?utm_source=chatgpt.com)
-3. **Guardar la URL del sitio.** Copiar la dirección de la página principal de `PoC RAG uDefine` y apuntar la ruta de la carpeta `RAG-Piloto`.
+El piloto interno se preparó en el OneDrive corporativo de uDefine. Microsoft Graph confirmó la asignación del rol read a la aplicación SAP-AI-Core-RAG-Piloto sobre la carpeta RAG-Piloto. La lectura con el token de aplicación y la conexión desde SAP BTP se comprobarán en la fase 3.2.
 
-**Registro y acceso de solo lectura**
+1\. Preparar los documentos del piloto
 
-4. **Registrar la aplicación en el tenant donde está el sitio.** En **Microsoft Entra → Registros de aplicaciones → Nuevo registro**, crear `SAP-AI-Core-RAG-Piloto` en el tenant de **uDefine**. Seleccionar **Solo inquilino único** y dejar en blanco la **URI de redirección**. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/auth-register-app-v2?utm_source=chatgpt.com)
-5. **Añadir `Sites.Selected` en Entra.** Dentro de la aplicación, ir a **Permisos de API → Agregar un permiso → Microsoft Graph → Permisos de aplicación**. Seleccionar `Sites.Selected` y pedir al administrador de uDefine que conceda el consentimiento. Este permiso permite asignar acceso a sitios concretos. [SAP Help](https://help.sap.com/docs/sap-ai-core/generative-ai/grounding-generic-secrets-for-microsoft-sharepoint?utm_source=chatgpt.com)
-6. **Asignar el rol `read` sobre el sitio piloto.** Tras el consentimiento en Entra, IT de uDefine debe conceder a la aplicación el rol `read` sobre `PoC RAG uDefine`. **Este segundo paso es el que habilita la lectura** de los archivos y sus metadatos en ese sitio, sin permiso para modificarlos. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/permissions-selected-overview?utm_source=chatgpt.com)
-7. **Recopilar los datos para configurar SAP.** Guardar el **Tenant ID**, el **Client ID**, la **URL del sitio**, el **Site ID** si se ha obtenido y la **ruta de la carpeta**. Entregar el _client secret_ por el canal seguro acordado.
+Abrir OneDrive → Mis archivos con la cuenta corporativa propietaria de la carpeta.
 
-<figure><img src="../.gitbook/assets/Captura de pantalla 2026-12-03 a las 14.12.18.png" alt=""><figcaption></figcaption></figure>
+En la biblioteca de OneDrive, abrir Documentos → RAG-Piloto. La URL de la vista web identificó la ruta de servidor con el sufijo /Documents/Documentos/RAG-Piloto. En la API de la unidad, la ruta relativa es /Documentos/RAG-Piloto.
+
+Subir los tres archivos de Piloto\_RAG\_uDefine.zip. Guardar la guía de evaluación aparte para comprobar después las respuestas del modelo.
+
+| Archivo                   | Contenido          |
+| ------------------------- | ------------------ |
+| 01\_VS\_Code\_uDefine.txt | Visual Studio Code |
+| 02\_Git\_uDefine.txt      | Git                |
+| 03\_GitHub\_uDefine.txt   | GitHub             |
+
+2\. Registrar la aplicación en Microsoft Entra
+
+Entrar en Microsoft Entra → Registros de aplicaciones → Nuevo registro con el directorio uDefine S.L. seleccionado.
+
+<figure><img src="../.gitbook/assets/image (35).png" alt=""><figcaption></figcaption></figure>
+
+Escribir SAP-AI-Core-RAG-Piloto como nombre y seleccionar Solo inquilino único · uDefine S.L.
+
+Dejar vacíos URI de redirección y Service management reference. Pulsar Registrar.
+
+En Información general, guardar el Id. de aplicación (cliente) y el Id. de directorio (inquilino) para la conexión posterior. [Microsoft Learn · Registrar una aplicación](https://learn.microsoft.com/en-us/graph/auth-register-app-v2)
+
+![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.19.bin>)
+
+3\. Conceder el permiso de aplicación en Entra
+
+Abrir Permisos de API → Agregar un permiso → Microsoft Graph → Permisos de aplicación.
+
+Buscar Sites.Selected, seleccionarlo y pulsar Agregar permisos.
+
+Un administrador de uDefine concede el consentimiento. En Permisos configurados, comprobar que Sites.Selected figura como Aplicación y Concedido para uDefine.
+
+El consentimiento habilita la aplicación para recibir permisos sobre recursos concretos. La asignación efectiva de read se hace en Microsoft Graph sobre RAG-Piloto. [Microsoft Learn · Permisos Selected](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
+
+![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.23.bin>)
+
+4\. Obtener el ID de la carpeta y el ID de OneDrive
+
+Abrir RAG-Piloto en OneDrive y comprobar la ruta en el parámetro id de la URL. La carpeta incluye un nivel intermedio Documentos.
+
+En el mismo navegador y con la sesión de OneDrive abierta, abrir la siguiente URL. Sustituir \<HOST\_ONEDRIVE> y \<SITIO\_PERSONAL> por el dominio y el segmento personal de la URL corporativa.
+
+https://\<HOST\_ONEDRIVE>/personal/\<SITIO\_PERSONAL>/\_api/v2.0/drive/root:/Documentos/RAG-Piloto?$select=id,name,parentReference
+
+En el JSON, comprobar que name sea RAG-Piloto. Guardar id como FOLDER\_ID y parentReference.driveId como DRIVE\_ID.
+
+Las consultas iniciales por nombre y a la raíz en Graph Explorer devolvieron itemNotFound. La consulta del enlace compartido mediante /shares/ devolvió accessDenied. La consulta directa anterior, con la ruta real y la sesión ya abierta, devolvió los identificadores de la carpeta. [Microsoft Learn · API directa de OneDrive para la Empresa](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/direct-endpoint-differences)
+
+5\. Asignar solo lectura a la aplicación en RAG-Piloto
+
+Abrir [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), iniciar sesión en uDefine y seleccionar POST.
+
+Pegar la URL siguiente con los ID obtenidos en el paso anterior.
+
+POST https://graph.microsoft.com/v1.0/drives/\<DRIVE\_ID>/items/\<FOLDER\_ID>/permissions\
+Content-Type: application/json
+
+<figure><img src="../.gitbook/assets/image (32).png" alt=""><figcaption></figcaption></figure>
+
+En Request Body, pegar este JSON y sustituir \<CLIENT\_ID> por el Id. de aplicación (cliente) de Entra. Pulsar Run query.
+
+```json
+{
+"grantedToV2": {
+"application": {
+"id": "<CLIENT_ID>"
+}
+},
+"roles": ["read"]
+}
+```
+
+Si aparece 403 Access denied, abrir Modify Permissions → Open the permissions panel, buscar Files.ReadWrite y pulsar Consent en la fila que termina exactamente en Files.ReadWrite. En el piloto, tras concederlo a Graph Explorer, se repitió el mismo POST. La cuenta también debe poder administrar los permisos de la carpeta. Si el tenant solicita la aprobación del administrador o el error persiste, IT debe ejecutar la misma petición con una cuenta autorizada. [Microsoft Learn · Crear un permiso sobre un driveItem](https://learn.microsoft.com/en-us/graph/api/driveitem-post-permissions?view=graph-rest-1.0)
+
+Comprobar que la respuesta sea 201 Created y que devuelva roles: \["read"] y el Client ID esperado. Ese fue el resultado observado en el piloto de uDefine.
+
+![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.24.bin>)
+
+El POST crea un permiso sobre la carpeta. Files.ReadWrite autoriza a Graph Explorer a realizar la operación con la sesión de usuario. La aplicación de SAP recibe read sobre RAG-Piloto. La asignación directa crea permisos propios en la carpeta y rompe su herencia de permisos. [Microsoft Learn · Roles e herencia](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
+
+<figure><img src="../.gitbook/assets/image (33).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/image (34).png" alt=""><figcaption></figcaption></figure>
+
+6\. Datos para continuar en SAP BTP
+
+| Dato               | Qué conservar                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Tenant ID          | Id. de directorio de uDefine                                                          |
+| Client ID          | Id. de aplicación de SAP-AI-Core-RAG-Piloto                                           |
+| Drive ID           | ID de OneDrive devuelto en parentReference.driveId                                    |
+| Folder ID          | ID de RAG-Piloto devuelto en id                                                       |
+| Ruta de la carpeta | /Documentos/RAG-Piloto desde la raíz de la unidad                                     |
+| Client secret      | Crear en Entra al preparar el destino y guardar su valor en el campo protegido de BTP |
+
+Resultado de esta fase. Quedaron preparados los tres documentos, registrada la aplicación, concedido el consentimiento de Sites.Selected y creado el rol read sobre RAG-Piloto. En la fase 3.2 se configurará el destino ONEDRIVE\_RAG de tipo OAuth2ClientCredentials hacia Microsoft Graph y se probará, con el token de la aplicación, que se pueden listar los tres TXT y descargar uno. Esta prueba valida la lectura vía Graph desde BTP. La ingesta en SAP AI Core se valida después. [SAP Help · OAuth Client Credentials Authentication](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/oauth-client-credentials-authentication)
 
 
 
@@ -44,9 +134,7 @@ La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que 
 
 **Cierre:** Generic Secret disponible en el _resource group_ del piloto, o Destination validada con una llamada a Graph si el consumidor será una aplicación propia.
 
-<figure><img src="../.gitbook/assets/image (29).png" alt=""><figcaption></figcaption></figure>
-
-### 3.3 · Crear el pipeline mediante la API de AI Core — uDefine
+3.3 · Crear el pipeline mediante la API de AI Core — uDefine
 
 Para la vía nativa, utilizad la **URL de la API de AI Core** y un **token de AI Core** obtenido con las credenciales de su _service key_. Enviad `Authorization: Bearer <TOKEN_AI_CORE>`, `AI-Resource-Group: <RESOURCE_GROUP>` y `Content-Type: application/json`. En el ejemplo, la carpeta `RAG-Piloto` está dentro de la biblioteca predeterminada. [SAP Developer Center](https://developers.sap.com/tutorials/ai-core-orchestration-grounding-v2/?utm_source=chatgpt.com)
 
