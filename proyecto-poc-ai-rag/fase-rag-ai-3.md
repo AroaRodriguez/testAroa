@@ -21,7 +21,9 @@ La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que 
 6. **Asignar el rol `read` sobre el sitio piloto.** Tras el consentimiento en Entra, IT de uDefine debe conceder a la aplicación el rol `read` sobre `PoC RAG uDefine`. **Este segundo paso es el que habilita la lectura** de los archivos y sus metadatos en ese sitio, sin permiso para modificarlos. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/permissions-selected-overview?utm_source=chatgpt.com)
 7. **Recopilar los datos para configurar SAP.** Guardar el **Tenant ID**, el **Client ID**, la **URL del sitio**, el **Site ID** si se ha obtenido y la **ruta de la carpeta**. Entregar el _client secret_ por el canal seguro acordado.
 
-<figure><img src="../.gitbook/assets/image (31).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/Captura de pantalla 2026-12-03 a las 14.12.18.png" alt=""><figcaption></figcaption></figure>
+
+
 
 ### 3.2 · Configurar el acceso OAuth 2.0 — uDefine
 
