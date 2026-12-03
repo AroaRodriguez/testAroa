@@ -1,6 +1,8 @@
 # Table of contents
 
 * [Proyecto PoC AI RAG](README.md)
+  * [Fase RAG AI 1 y 2](proyecto-poc-ai-rag/fase-rag-ai-1-y-2.md)
+  * [Fase RAG AI 3](proyecto-poc-ai-rag/fase-rag-ai-3.md)
 * [Documentación Conectar VSC con BAS + Chat GPT](<README (2).md>)
 * [Crear instancia](<README (1).md>)
 * [Crear Destino](crear-destino.md)
