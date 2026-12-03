@@ -47,7 +47,7 @@ sap.ui.define([
 
 ## Estructuras de carpetas:&#x20;
 
-<figure><img src="../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
 
 * Carpeta controller: Controlador de lógica de javascript.&#x20;
 * Carpeta css: Contiene todas las hojas de estilos.&#x20;

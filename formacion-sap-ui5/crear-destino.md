@@ -9,10 +9,10 @@ Paso 1: Crear el Destino en el Cockpit de BTP
 1. Entra a tu subcuenta en SAP BTP Cockpit.
 2. En el menú izquierdo, ve a Connectivity > Destinations.
 3. Haz clic en New Destination, selecciona la primera opción.
-4. ![](.gitbook/assets/Destinations.png)<br>
+4. ![](../.gitbook/assets/Destinations.png)<br>
 5. Añade los datos necesarios para crear el destino:
 
-<figure><img src=".gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
 1. Name: "según nomenclatura del proyecto" _(es vital que te quedes con este nombre exacto)._
 2. Type: HTTP
@@ -27,4 +27,4 @@ Paso 1: Crear el Destino en el Cockpit de BTP
 11. Guarda el destino (haz clic en Save).
 12. Dale al botón Check Connection. _(Ojo: Te dirá "200 OK" o quizás "401 Unauthorized" porque el check se hace sin token, no te asustes si sale 401, significa que el servidor responde)._
 
-![](<.gitbook/assets/image (15).png>)<br>
+![](<../.gitbook/assets/image (15).png>)<br>

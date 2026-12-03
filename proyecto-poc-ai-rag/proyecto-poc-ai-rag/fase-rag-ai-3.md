@@ -30,7 +30,7 @@ Subir los tres archivos de Piloto\_RAG\_uDefine.zip. Guardar la guía de evaluac
 
 Entrar en Microsoft Entra → Registros de aplicaciones → Nuevo registro con el directorio uDefine S.L. seleccionado.
 
-<figure><img src="../.gitbook/assets/image (35).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (35).png" alt=""><figcaption></figcaption></figure>
 
 Escribir SAP-AI-Core-RAG-Piloto como nombre y seleccionar Solo inquilino único · uDefine S.L.
 
@@ -38,7 +38,7 @@ Dejar vacíos URI de redirección y Service management reference. Pulsar Registr
 
 En Información general, guardar el Id. de aplicación (cliente) y el Id. de directorio (inquilino) para la conexión posterior. [Microsoft Learn · Registrar una aplicación](https://learn.microsoft.com/en-us/graph/auth-register-app-v2)
 
-![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.19.bin>)
+![](<../../.gitbook/assets/Pasted image 2026-12-03 16.27.19.bin>)
 
 3\. Conceder el permiso de aplicación en Entra
 
@@ -50,7 +50,7 @@ Un administrador de uDefine concede el consentimiento. En Permisos configurados,
 
 El consentimiento habilita la aplicación para recibir permisos sobre recursos concretos. La asignación efectiva de read se hace en Microsoft Graph sobre RAG-Piloto. [Microsoft Learn · Permisos Selected](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
 
-![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.23.bin>)
+![](<../../.gitbook/assets/Pasted image 2026-12-03 16.27.23.bin>)
 
 4\. Obtener el ID de la carpeta y el ID de OneDrive
 
@@ -73,7 +73,7 @@ Pegar la URL siguiente con los ID obtenidos en el paso anterior.
 POST https://graph.microsoft.com/v1.0/drives/\<DRIVE\_ID>/items/\<FOLDER\_ID>/permissions\
 Content-Type: application/json
 
-<figure><img src="../.gitbook/assets/image (32).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (32).png" alt=""><figcaption></figcaption></figure>
 
 En Request Body, pegar este JSON y sustituir \<CLIENT\_ID> por el Id. de aplicación (cliente) de Entra. Pulsar Run query.
 
@@ -92,13 +92,13 @@ Si aparece 403 Access denied, abrir Modify Permissions → Open the permissions 
 
 Comprobar que la respuesta sea 201 Created y que devuelva roles: \["read"] y el Client ID esperado. Ese fue el resultado observado en el piloto de uDefine.
 
-![](<../.gitbook/assets/Pasted image 2026-12-03 16.27.24.bin>)
+![](<../../.gitbook/assets/Pasted image 2026-12-03 16.27.24.bin>)
 
 El POST crea un permiso sobre la carpeta. Files.ReadWrite autoriza a Graph Explorer a realizar la operación con la sesión de usuario. La aplicación de SAP recibe read sobre RAG-Piloto. La asignación directa crea permisos propios en la carpeta y rompe su herencia de permisos. [Microsoft Learn · Roles e herencia](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
 
-<figure><img src="../.gitbook/assets/image (33).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (33).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (34).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (34).png" alt=""><figcaption></figcaption></figure>
 
 6\. Datos para continuar en SAP BTP
 

@@ -11,11 +11,11 @@ icon: user-robot
 3. **Crear la instancia de SAP HANA Cloud.** Desde **SAP HANA Cloud Central**, crear la base de datos con la configuración aprobada para la PoC. Si se parte de un JSON, utilizar la plantilla del proyecto. Configurar la asociación de la base de datos con el _space_ de Cloud Foundry y verificar que la instancia está disponible. [SAP Help Portal](https://help.sap.com/docs/HANA_CLOUD/sap-hana-cloud-administration-guide/create-sap-hana-database-instance-using-sap-hana-cloud-central?locale=en-US\&utm_source=chatgpt.com)
 4. **Crear el contenedor HDI.** En el _space_ del proyecto, crear una instancia de **SAP HANA Schemas & HDI Containers** con el plan **`hdi-shared`**. Utilizar `{}` si la configuración no requiere parámetros adicionales. Si hay varias bases HANA asociadas al mismo _space_, indicar la base de destino mediante `database_id`. Ante un error de acceso, comprobar la pertenencia a la organización y el rol del usuario en el _space_.
 
-<figure><img src="../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (26).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (26).png" alt=""><figcaption></figcaption></figure>
 
 ### Fase 2 · Configurar el entorno de IA
 
@@ -25,7 +25,7 @@ icon: user-robot
 
 
 
-<figure><img src="../.gitbook/assets/image (27).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (27).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (28).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (28).png" alt=""><figcaption></figcaption></figure>
 
