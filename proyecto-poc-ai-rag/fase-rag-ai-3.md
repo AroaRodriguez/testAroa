@@ -6,13 +6,22 @@ icon: user-robot
 
 La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que conviene resolver ya con HFL: **¿el RAG puede usar el repositorio gestionado por SAP AI Core o los vectores deben quedar en la instancia de HANA Cloud que habéis aprovisionado?** El pipeline nativo genera embeddings y los almacena en el **HANA Vector Store de Document Grounding**. La API documentada para SharePoint no ofrece un parámetro para seleccionar vuestra instancia de HANA Cloud como destino. Esa decisión cambia cómo ejecutáis las tarjetas **3.2 a 3.5**. [GitHub](https://github.com/SAP-docs/sap-artificial-intelligence/blob/main/docs/sap-ai-core/generativeAI/data-management-apis-ba55285.md?utm_source=chatgpt.com)
 
-### 3.1 · Preparar SharePoint y registrar la aplicación — HFL IT
+#### 3.1 · Preparar SharePoint y registrar la aplicación — IT de uDefine y HFL IT
 
-1. **Preparar el sitio piloto** y colocar los 20 documentos en una carpeta de la **biblioteca de documentos predeterminada**. Inventariad nombre, formato, enlace y audiencia autorizada. Para la primera prueba, usad dos o tres PDF, DOCX o TXT que contengan información fácil de verificar. El conector permite limitar la ingesta a una carpeta de esa biblioteca. [help.sap.com](https://help.sap.com/doc/5945759df2d34b69b681c53bb2dd7b9f/CLOUD/en-US/038a6194f65c4ef68885f6f16360dbc4.pdf?utm_source=chatgpt.com#page=94)
-2. En **Microsoft Entra admin center → App registrations → New registration**, registrar una aplicación en el tenant de HFL. En **API permissions → Add a permission → Microsoft Graph → Application permissions**, añadir **`Sites.Selected`** y conceder el consentimiento de administrador. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/auth-register-app-v2?utm_source=chatgpt.com)
-3. Conceder a esa aplicación el rol **`read` sobre el sitio piloto**. Es un paso adicional al consentimiento de Entra. HFL IT debe facilitaros el **Tenant ID**, el **Client ID**, la **URL del sitio**, el **Site ID** si lo han obtenido y la **ruta de la carpeta**. El _client secret_ se entrega por el canal seguro acordado. [Microsoft Learn](https://learn.microsoft.com/graph/permissions-selected-overview?utm_source=chatgpt.com)
+**Primera prueba en uDefine**
 
-**Cierre:** con las credenciales de la aplicación, podéis listar la carpeta y leer un fichero de prueba. Comprobad también que la aplicación carece de acceso a un sitio de control fuera del alcance. [Microsoft Learn](https://learn.microsoft.com/graph/permissions-selected-overview?utm_source=chatgpt.com)
+1. **Crear el sitio piloto.** En Microsoft 365, abrir **SharePoint → Crear sitio → Sitio de equipo**. Usar el nombre `PoC RAG uDefine` y seleccionar **Privado**. Si la opción **Crear sitio** no está disponible, pedir a IT de uDefine que cree el sitio. [Microsoft Support](https://support.microsoft.com/en-gb/sharepoint/sites-in-sharepoint/create-a-team-site-in-sharepoint)
+2. **Crear la carpeta y subir los documentos.** En la biblioteca predeterminada **Documentos**, crear la carpeta `RAG-Piloto` y subir los tres TXT de **VS Code, Git y GitHub** del archivo `Piloto_RAG_uDefine.zip`. Guardar la guía de evaluación aparte para comprobar después las respuestas del modelo. El pipeline de SAP se puede limitar a esa carpeta. [SAP Help](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-pipeline-with-microsoft-sharepoint-4b8d58ce4f6a40f0a1cafe9b63ddd38b?utm_source=chatgpt.com)
+3. **Guardar la URL del sitio.** Copiar la dirección de la página principal de `PoC RAG uDefine` y apuntar la ruta de la carpeta `RAG-Piloto`.
+
+**Registro y acceso de solo lectura**
+
+4. **Registrar la aplicación en el tenant donde está el sitio.** En **Microsoft Entra → Registros de aplicaciones → Nuevo registro**, crear `SAP-AI-Core-RAG-Piloto` en el tenant de **uDefine**. Seleccionar **Solo inquilino único** y dejar en blanco la **URI de redirección**. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/auth-register-app-v2?utm_source=chatgpt.com)
+5. **Añadir `Sites.Selected` en Entra.** Dentro de la aplicación, ir a **Permisos de API → Agregar un permiso → Microsoft Graph → Permisos de aplicación**. Seleccionar `Sites.Selected` y pedir al administrador de uDefine que conceda el consentimiento. Este permiso permite asignar acceso a sitios concretos. [SAP Help](https://help.sap.com/docs/sap-ai-core/generative-ai/grounding-generic-secrets-for-microsoft-sharepoint?utm_source=chatgpt.com)
+6. **Asignar el rol `read` sobre el sitio piloto.** Tras el consentimiento en Entra, IT de uDefine debe conceder a la aplicación el rol `read` sobre `PoC RAG uDefine`. **Este segundo paso es el que habilita la lectura** de los archivos y sus metadatos en ese sitio, sin permiso para modificarlos. [Microsoft Learn](https://learn.microsoft.com/en-us/graph/permissions-selected-overview?utm_source=chatgpt.com)
+7. **Recopilar los datos para configurar SAP.** Guardar el **Tenant ID**, el **Client ID**, la **URL del sitio**, el **Site ID** si se ha obtenido y la **ruta de la carpeta**. Entregar el _client secret_ por el canal seguro acordado.
+
+<figure><img src="../.gitbook/assets/image (31).png" alt=""><figcaption></figcaption></figure>
 
 ### 3.2 · Configurar el acceso OAuth 2.0 — uDefine
 
