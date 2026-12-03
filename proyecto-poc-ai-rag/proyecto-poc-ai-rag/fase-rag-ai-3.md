@@ -6,7 +6,7 @@ icon: user-robot
 
 La **fase 3** empieza por **3.1, preparar SharePoint**, y por una decisión que conviene resolver ya con HFL: **¿el RAG puede usar el repositorio gestionado por SAP AI Core o los vectores deben quedar en la instancia de HANA Cloud que habéis aprovisionado?** El pipeline nativo genera embeddings y los almacena en el **HANA Vector Store de Document Grounding**. La API documentada para SharePoint no ofrece un parámetro para seleccionar vuestra instancia de HANA Cloud como destino. Esa decisión cambia cómo ejecutáis las tarjetas **3.2 a 3.5**. [GitHub](https://github.com/SAP-docs/sap-artificial-intelligence/blob/main/docs/sap-ai-core/generativeAI/data-management-apis-ba55285.md?utm_source=chatgpt.com)
 
-3.1 · Preparar el origen documental y registrar la aplicación
+### 3.1 · Preparar el origen documental y registrar la aplicación
 
 uDefine y HFL IT
 
