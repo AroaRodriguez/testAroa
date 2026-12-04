@@ -115,24 +115,29 @@ Resultado de esta fase. Quedaron preparados los tres documentos, registrada la a
 
 
 
-### 3.2 · Configurar el acceso OAuth 2.0 — uDefine
+#### 3.2 · Configurar el acceso OAuth 2.0 — uDefine
 
-**Si vais por Document Grounding nativo**, en **AI Launchpad → SAP AI Core Administration** seleccionad o cread un **Resource Group** con _Document Grounding_ habilitado. Después, en **Generic Secrets → Add**, elegid **Microsoft SharePoint**, configurad `OAuth2ClientCredentials` con los datos de Entra y guardad el secreto en ese grupo. Podéis llamarlo `hfl-sharepoint-grounding`. **Ese es el nombre que utilizará la API en `configuration.destination`.** En esta variante, actualizaría la tarjeta 3.2 para que su entregable sea el **Generic Secret de AI Core**. [help.sap.com](https://help.sap.com/docs/ai-launchpad/sap-ai-launchpad/create-resource-group-for-ai-data-management?locale=en-US\&state=PRODUCTION\&version=CLOUD\&utm_source=chatgpt.com)
+Para el piloto se ha configurado **Document Grounding nativo de SAP AI Core** con los tres TXT de la carpeta `RAG-Piloto` del OneDrive corporativo de uDefine. En este flujo, el entregable de la tarjeta 3.2 es el **secreto genérico de AI Core**, guardado desde SAP AI Launchpad. [SAP Help · Secretos genéricos para Microsoft SharePoint](https://help.sap.com/docs/sap-ai-core/generative-ai/grounding-generic-secrets-for-microsoft-sharepoint?utm_source=chatgpt.com)
 
-**Si una aplicación propia en BTP va a leer SharePoint**, configurad la Destination de la tarjeta en **Subaccount → Connectivity → Destinations**. Usad estos valores para Microsoft Graph y probad una lectura real de la carpeta desde el componente que consumirá la Destination. [SAP Help Portal](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/oauth-client-credentials-authentication?locale=en\&utm_source=chatgpt.com)
+1. En **AI Launchpad → Administración de SAP AI Core → Secretos genéricos**, pulsar **Añadir**.
+2. Seleccionar **Grupo de recursos** como alcance y elegir el grupo del piloto. En la configuración mostrada se seleccionó `hfl-rag-prod`. El repositorio de documentos se creará en ese mismo grupo, con **Document Grounding** habilitado. [SAP Help · Crear un grupo de recursos](https://help.sap.com/docs/ai-launchpad/sap-ai-launchpad/create-resource-group-for-ai-data-management)
+3. Elegir **Microsoft SharePoint** como tipo de repositorio, activar **Grounding de documentos** y completar los campos con las credenciales de `SAP-AI-Core-RAG-Piloto`, la aplicación registrada en Microsoft Entra en la fase 3.1. [SAP Help · Crear un secreto genérico](https://help.sap.com/docs/ai-launchpad/sap-ai-launchpad/create-generic-secret-for-ai-data-management?utm_source=chatgpt.com)
 
-| Campo                     | Valor                                                             |
-| ------------------------- | ----------------------------------------------------------------- |
-| Name                      | `HFL_SHAREPOINT_GRAPH`                                            |
-| Type / Proxy Type         | `HTTP` / `Internet`                                               |
-| URL                       | `https://graph.microsoft.com`                                     |
-| Authentication            | `OAuth2ClientCredentials`                                         |
-| Client ID / Client Secret | Credenciales de la aplicación Entra                               |
-| Token Service URL         | `https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token` |
-| Token Service URL Type    | `Dedicated`                                                       |
-| Scope                     | `https://graph.microsoft.com/.default`                            |
+| Campo                                  | Valor                                                                                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nombre**                             | El nombre con el que se guardó el secreto. En el formulario se propuso `hfl-sharepoint-grounding-dev`.                                                                              |
+| **Authentication**                     | `OAuth2ClientCredentials`                                                                                                                                                           |
+| **Description**                        | `Piloto RAG uDefine - carpeta RAG-Piloto`                                                                                                                                           |
+| **URL**                                | URL base del OneDrive corporativo, con el formato `https://<tenant>-my.sharepoint.com/personal/<sitio-personal>`. La ruta de la carpeta se indica después, al crear el repositorio. |
+| **Client ID**                          | **Id. de aplicación (cliente)** de `SAP-AI-Core-RAG-Piloto` en Entra.                                                                                                               |
+| **Client Secret**                      | Campo **Valor** del secreto de cliente de Entra.                                                                                                                                    |
+| **Token Service URL**                  | `https://login.microsoftonline.com/<TENANT_ID_UDEFINE>/oauth2/v2.0/token`                                                                                                           |
+| **Token Service URL Type**, si aparece | `Dedicated`                                                                                                                                                                         |
+| **Scope**, si aparece                  | `https://graph.microsoft.com/.default`                                                                                                                                              |
 
-**Cierre:** Generic Secret disponible en el _resource group_ del piloto, o Destination validada con una llamada a Graph si el consumidor será una aplicación propia.
+4. Guardar el secreto. Al crear el repositorio en AI Launchpad, seleccionarlo en **Document Grounding Generic Secret**. Si el repositorio se crea mediante la API, introducir el **nombre exacto del secreto** en `configuration.destination`. [SAP Help · Crear un pipeline con Microsoft SharePoint](https://help.sap.com/docs/sap-ai-core/generative-ai/create-pipeline-with-microsoft-sharepoint)
+
+<figure><img src="../../.gitbook/assets/image (36).png" alt=""><figcaption></figcaption></figure>
 
 3.3 · Crear el pipeline mediante la API de AI Core — uDefine
 
